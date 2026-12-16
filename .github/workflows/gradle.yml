@@ -66,6 +66,13 @@ jobs:
     - name: Build
       run: ./gradlew build --stacktrace
 
+    - name: Upload built JARs
+      uses: actions/upload-artifact@v7
+      with:
+        name: lumina-wurst-fabric-mc26.2
+        path: build/libs/*.jar
+        if-no-files-found: error
+
     - name: Upload to VirusTotal for analysis
       id: virustotal
       env:
