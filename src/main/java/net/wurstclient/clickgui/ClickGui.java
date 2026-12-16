@@ -789,14 +789,12 @@ public final class ClickGui
 		}
 		
 		// title bar background
-		// above & below buttons
-		int titleBgColor = RenderUtils.toIntColor(acColor, opacity);
-		extractor.fill(x3, y1, x2, y4, titleBgColor);
-		extractor.fill(x3, y5, x2, y3, titleBgColor);
+		int titleBgColor = RenderUtils.toIntColor(bgColor, opacity);
+		extractor.fill(x1, y1, x2, y3, titleBgColor);
 		
-		// title bar background
-		// behind title
-		extractor.fill(x1, y1, x3, y3, titleBgColor);
+		// slim accent strip
+		int accentStripColor = RenderUtils.toIntColor(acColor, opacity);
+		extractor.fill(x1, y1, x2, y1 + 1, accentStripColor);
 		
 		// window title
 		Font tr = MC.font;
